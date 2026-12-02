@@ -44,3 +44,9 @@ describe("search", () => {
     expect(body).not.toHaveProperty("engine");
   });
 });
+
+describe("rank", () => {
+  it("was removed", () => {
+    expect("rank" in MarkUDown.prototype).toBe(false);
+  });
+});

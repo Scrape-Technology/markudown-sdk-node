@@ -140,18 +140,6 @@ export interface SmartExtractOptions {
   wait?: boolean;
 }
 
-export type RankEngine = "google" | "bing";
-
-export interface RankOptions {
-  engine?: RankEngine;
-  lang?: string;
-  country?: string;
-  depth?: number;
-  timeout?: number;
-  callbackUrl?: string;
-  wait?: boolean;
-}
-
 export interface DatasetOptions {
   schema?: Record<string, string>;
   maxPages?: number;
@@ -511,25 +499,6 @@ export class MarkUDown {
     if (opts.schema) body["schema"] = opts.schema;
     if (opts.callbackUrl) body["callback_url"] = opts.callbackUrl;
     return this._submit("smart-extract", body, opts.wait ?? true);
-  }
-
-  // ── Rank ────────────────────────────────────────────────────────────────────
-
-  /**
-   * Check where a domain ranks for a keyword in search results.
-   */
-  async rank(keyword: string, domain: string, opts: RankOptions = {}): Promise<unknown> {
-    const body: Record<string, unknown> = {
-      keyword,
-      domain,
-      engine: opts.engine ?? "google",
-      lang: opts.lang ?? "en",
-      country: opts.country ?? "us",
-      depth: opts.depth ?? 100,
-      timeout: opts.timeout ?? 60,
-    };
-    if (opts.callbackUrl) body["callback_url"] = opts.callbackUrl;
-    return this._submit("rank", body, opts.wait ?? true);
   }
 
   // ── Dataset ─────────────────────────────────────────────────────────────────

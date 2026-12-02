@@ -298,21 +298,6 @@ const result = await md.smartExtract(
 
 ---
 
-### `rank(keyword, domain, opts?)` → Promise\<unknown\>
-
-Check where a domain ranks for a keyword in search results.
-
-```typescript
-const result = await md.rank("web scraping api", "scrapetechnology.com", {
-  engine: "google",
-  country: "us",
-  depth: 100,
-});
-// result.data.position → e.g. 4
-```
-
----
-
 ### `dataset(url, goal, opts?)` → Promise\<unknown\>
 
 Auto-paginate a listing page and extract all items as a structured dataset.
