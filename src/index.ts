@@ -79,7 +79,8 @@ export interface BatchScrapeOptions {
   wait?: boolean;
 }
 
-export type SearchEngine = "google" | "bing" | "duckduckgo" | "all";
+/** @deprecated Ignored: the service picks the search source. Kept so existing code still compiles. */
+export type SearchEngine = string;
 
 export interface SearchOptions {
   limit?: number;
@@ -87,6 +88,7 @@ export interface SearchOptions {
   lang?: string;
   country?: string;
   timeout?: number;
+  /** @deprecated Ignored and not sent: the service picks the search source. */
   engine?: SearchEngine;
   callbackUrl?: string;
   wait?: boolean;
@@ -419,7 +421,6 @@ export class MarkUDown {
       lang: opts.lang ?? "en",
       country: opts.country ?? "us",
       timeout: opts.timeout ?? 60,
-      engine: opts.engine ?? "google",
     };
     if (opts.callbackUrl) body["callback_url"] = opts.callbackUrl;
     return this._submit("search", body, opts.wait ?? true);

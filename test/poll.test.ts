@@ -34,3 +34,13 @@ describe("_poll", () => {
     await expect(client.crawl("https://example.com")).rejects.toThrow(/timed out/);
   });
 });
+
+describe("search", () => {
+  it("accepts a legacy engine option and does not send it", async () => {
+    const fetch = vi.fn(async () => new Response(JSON.stringify({ success: true, id: "j1", url: "/api/search/j1" })));
+    vi.stubGlobal("fetch", fetch);
+    await md().search("python asyncio", { engine: "google", wait: false });
+    const body = JSON.parse((fetch.mock.calls[0] as unknown as [string, { body: string }])[1].body);
+    expect(body).not.toHaveProperty("engine");
+  });
+});

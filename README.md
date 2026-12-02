@@ -31,7 +31,6 @@ const result = await md.scrape("https://example.com");
 
 // Search the web
 const results = await md.search("best web scraping tools 2025", {
-  engine: "google",
   limit: 5,
 });
 
@@ -215,7 +214,6 @@ Web search with optional scraping of result pages.
 
 ```typescript
 const result = await md.search("open source web scraping", {
-  engine: "all",       // "google" | "bing" | "duckduckgo" | "all"
   limit: 10,
   scrapeResults: true,
   lang: "en",
